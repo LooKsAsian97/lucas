@@ -1,19 +1,20 @@
 # Lucas Robert — Creative Technology & AI Portfolio
 
-**Lucas Robert Custom Graphic Design, LLC**  
+**Lucas Robert Custom Graphic Design**  
 *Sketch It. Create It. Bring It to Life.*
 
-Welcome to my portfolio. I am developing creative, educational, and AI-powered projects that bring graphic design, video, accessible learning, and responsible technology together.
+Welcome to my portfolio. I am learning and developing creative, educational, and AI-powered projects that bring graphic design, video, accessible learning, and responsible technology together.
 
-This portfolio brings my work and project ideas into one place. Each page identifies whether something is a business activity, an early prototype, work in progress, or a concept.
+This portfolio brings my work and project ideas into one place. Each page identifies whether something is active work, a prototype, work in progress, or a concept.
 
 ## Explore the portfolio
 
 | Project | Stage | What it covers |
 |---|---|---|
+| [NOVA AI Headquarters](portfolio/nova-ai.md) | Planning / initial development | A modular personal AI workspace for project organization, learning, and carefully reviewed automation |
 | [Lucas Robert Custom Graphic Design](portfolio/graphic-design-studio.md) | Business / active development | Custom design, AI artwork, video, and creative services |
 | [LR Bot Art School](portfolio/lr-bot-art-school.md) | Product design / prototype development | Accessible creative lessons and AI instructor concepts |
-| [Shadow AI](portfolio/shadow-ai.md) | GitHub project setup | Specialist agent profiles and defensive AI security learning |
+| [Shadow AI](portfolio/shadow-ai.md) | Existing project / documentation | Specialist agent profiles and defensive AI security learning |
 | [CLICKLY](portfolio/clickly.md) | Local prototype concept | One-place portal for owner, employee, student, and customer experiences |
 | [Skeleton World](portfolio/skeleton-world.md) | Creative series in development | Original skeleton-themed video and storytelling |
 | [Other AI concepts](portfolio/other-ai-concepts.md) | Concept / planning | AI video studio, music studio, Bank StepID AI, and Streamer Guard AI |
@@ -25,7 +26,7 @@ This portfolio brings my work and project ideas into one place. Each page identi
 - AI-assisted creative workflows and prompt writing.
 - Video concepts, editing workflows, and storytelling.
 - Step-by-step creative instruction and accessible learning design.
-- Early software prototyping and project documentation.
+- Python programming, Git, GitHub, and early software prototyping.
 - Defensive cybersecurity, secure coding, privacy, and AI application safety.
 
 Tools and platforms explored include GitHub, Visual Studio Code, Python, GIMP, Adobe After Effects, CapCut, Webflow, Shopify, and AI creative tools. Experience varies by project.
@@ -48,7 +49,7 @@ Tools and platforms explored include GitHub, Visual Studio Code, Python, GIMP, A
 
 ## Current goal
 
-Bring graphic design, AI education, accessible instruction, video production, and responsible technology into one connected creative studio ecosystem.
+Develop NOVA AI as an organized, modular learning and productivity project while continuing creative design, AI education, accessible instruction, video production, and responsible technology work.
 
 **Portfolio note:** Some pages describe projects that are still ideas or in development. They are labeled clearly and should not be mistaken for completed software products.
 
