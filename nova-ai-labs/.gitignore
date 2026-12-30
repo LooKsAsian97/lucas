@@ -1,0 +1,5 @@
+work-log.json
+work-log.tmp
+__pycache__/
+*.pyc
+.venv/
