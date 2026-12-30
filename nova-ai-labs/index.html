@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA AI Labs Notebook</title>
+<style>
+*{box-sizing:border-box}
+:root{font-size:24px;color-scheme:dark}
+body{margin:0;background:#101722;color:#f5f7ff;font:1rem/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:clamp(16px,3vw,40px)}
+h1{font-size:2rem;line-height:1.15}h2{font-size:1.3rem;line-height:1.25}
+section{background:#1c2839;border:2px solid #526580;border-radius:16px;padding:20px;margin:20px 0}
+.accent,time{color:#8ce5d5}.muted{color:#c3d1e4;font-size:.9rem}
+button,input,textarea{font:inherit;color:inherit;background:#24344b;border:1px solid #667992;border-radius:10px;padding:10px 14px}
+button{cursor:pointer;min-height:48px}button.primary{background:#8ce5d5;color:#10221e;font-weight:700}
+input,textarea{width:100%;display:block;margin:8px 0 16px}textarea{min-height:120px;resize:vertical}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
+article{border-top:1px solid #526580;padding:14px 0}article p{white-space:pre-wrap;overflow-wrap:anywhere}
+html.contrast body,html.contrast section,html.contrast button,html.contrast input,html.contrast textarea{background:#000;color:#fff;border-color:#fff}
+html.contrast .accent,html.contrast .muted,html.contrast time{color:#fff}
+</style>
+</head>
+<body><main>
+<header><div class="accent">LOCAL WORKSPACE</div><h1>NOVA AI Labs Notebook</h1>
+<p class="muted">Record what you worked on and revisit it later. Times use your PC's local time.</p></header>
+<div><button id="smaller" aria-label="Decrease text size">A−</button>
+<button id="larger" aria-label="Increase text size">A+</button>
+<button id="contrast" aria-pressed="false">High contrast</button></div>
+<section><h2>Installed AI models</h2><p id="models" aria-live="polite">Checking Ollama…</p>
+<button id="refresh">Refresh models</button></section>
+<section><h2>Add a work entry</h2>
+<form id="entry-form">
+<label for="title">Title</label><input id="title" required maxlength="120" placeholder="Python lesson">
+<label for="notes">What did you work on?</label><textarea id="notes" required maxlength="4000" placeholder="Describe what worked and the next step."></textarea>
+<button class="primary" type="submit">Save dated entry</button>
+</form><p id="status" class="muted" aria-live="polite">Entries are saved on this PC.</p></section>
+<section><h2>Work history</h2><div id="history" aria-live="polite"></div></section>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+let size=24,contrast=false;
+el('larger').onclick=()=>{size=Math.min(40,size+2);document.documentElement.style.fontSize=size+'px';};
+el('smaller').onclick=()=>{size=Math.max(18,size-2);document.documentElement.style.fontSize=size+'px';};
+el('contrast').onclick=()=>{contrast=!contrast;document.documentElement.classList.toggle('contrast',contrast);el('contrast').setAttribute('aria-pressed',String(contrast));};
+async function models(){
+ try{const data=await (await fetch('/models')).json();el('models').textContent=data.error||(data.models.length?data.models.join(', '):'No models installed.');}
+ catch(e){el('models').textContent='Notebook connection unavailable.';}
+}
+async function history(){
+ try{const rows=await (await fetch('/entries')).json();el('history').replaceChildren();
+ if(!rows.length)el('history').textContent='No entries yet.';
+ for(const row of rows.slice().reverse()){
+  const article=document.createElement('article'),time=document.createElement('time'),title=document.createElement('h3'),notes=document.createElement('p');
+  time.dateTime=row.time;time.textContent=new Date(row.time).toLocaleString();
+  title.textContent=row.title;notes.textContent=row.notes;article.append(time,title,notes);el('history').append(article);
+ }}catch(e){el('history').textContent='Could not load work history.';}
+}
+el('entry-form').onsubmit=async event=>{
+ event.preventDefault();el('status').textContent='Saving…';
+ try{const response=await fetch('/entries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:el('title').value,notes:el('notes').value})});
+ const data=await response.json();if(!response.ok)throw Error(data.error);
+ el('entry-form').reset();el('status').textContent='Dated entry saved.';await history();
+ }catch(e){el('status').textContent=e.message||'Could not save entry.';}
+};
+el('refresh').onclick=models;models();history();
+</script>
+</body></html>
